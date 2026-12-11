@@ -1,0 +1,117 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}My Dashboard | Safiri Tours{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">My Dashboard</h3>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'bookings:home' %}">Home</a></li>
+            <li class="breadcrumb-item active text-white">Dashboard</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">Welcome back, {{ user.username }}</h4>
+            <p class="text-muted mb-0">Here is a summary of your safari bookings.</p>
+        </div>
+        <a href="{% url 'bookings:booking' %}" class="btn btn-primary rounded-pill py-2 px-4 mt-3 mt-md-0">Book another trip</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <h2 class="text-primary mb-1">{{ total }}</h2>
+                <p class="mb-0">Total bookings</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <h2 class="text-success mb-1">{{ confirmed }}</h2>
+                <p class="mb-0">Confirmed</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <h2 class="text-warning mb-1">{{ pending }}</h2>
+                <p class="mb-0">Pending</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            {% if next_trip %}
+            <div class="card border-primary shadow-sm p-4 mb-4">
+                <h6 class="text-uppercase text-primary mb-2">Your next trip</h6>
+                <h4 class="mb-1">{{ next_trip.destination }}</h4>
+                <p class="mb-0">{{ next_trip.travel_date|date:"l, d F Y" }} &middot; {{ next_trip.persons }} person{{ next_trip.persons|pluralize }}</p>
+            </div>
+            {% endif %}
+
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="mb-3">My bookings</h5>
+                {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Destination</th><th>Travel date</th><th>Persons</th>
+                                <th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in bookings %}
+                            <tr>
+                                <td>{{ b.destination }}</td>
+                                <td>{{ b.travel_date|date:"d M Y" }}</td>
+                                <td>{{ b.persons }}</td>
+                                <td>
+                                    {% if b.status == 'paid' %}<span class="badge bg-success">Paid</span>
+                                    {% elif b.status == 'awaiting_payment' %}<span class="badge bg-info text-dark">Confirmed, awaiting payment</span>
+                                    {% elif b.status == 'cancelled' %}<span class="badge bg-secondary">Cancelled</span>
+                                    {% else %}<span class="badge bg-warning text-dark">Pending review</span>{% endif %}
+                                </td>
+                               <td>
+                                    {% if b.status == 'awaiting_payment' and b.amount_due %}
+                                        <a href="{% url 'bookings:pay' b.pk %}" class="btn btn-sm btn-success mb-1">Pay now (KES {{ b.balance }})</a>
+                                    {% endif %}
+
+                                    {% if b.status == 'pending' or b.status == 'awaiting_payment' %}
+                                        <form method="post" action="{% url 'bookings:cancel_booking' b.pk %}"
+                                              onsubmit="return confirm('Cancel this booking?');" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-outline-danger mb-1">Cancel</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="mb-0">No bookings yet. <a href="{% url 'bookings:booking' %}">Plan your first safari</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="mb-3">My account</h5>
+                <p class="mb-1"><strong>Username:</strong> {{ user.username }}</p>
+                <p class="mb-1"><strong>Email:</strong> {{ user.email|default:"Not set" }}</p>
+                <p class="mb-3"><strong>Member since:</strong> {{ user.date_joined|date:"d M Y" }}</p>
+                <form method="post" action="{% url 'bookings:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-primary w-100">Log out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

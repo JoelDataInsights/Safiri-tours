@@ -1,0 +1,105 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Pay | Safiri Tours{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">Complete Payment</h3>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'bookings:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'bookings:dashboard' %}">Dashboard</a></li>
+            <li class="breadcrumb-item active text-white">Pay</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 mb-4">
+                <h5 class="mb-3">Booking summary</h5>
+                <p class="mb-1"><strong>Trip:</strong> {{ booking.destination }}</p>
+                <p class="mb-1"><strong>Travel date:</strong> {{ booking.travel_date|date:"d M Y" }}</p>
+                <p class="mb-1"><strong>Persons:</strong> {{ booking.persons }}</p>
+                <h4 class="text-primary mt-3 mb-0">Amount due: KES {{ booking.balance }}</h4>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4 mb-3">
+                <h6>Pay with M-Pesa</h6>
+                <p class="text-muted small">Enter your Safaricom number. You will get a PIN prompt on your phone.</p>
+                <input type="tel" id="phone" class="form-control mb-3" placeholder="0712345678">
+                <button type="button" id="mpesa-btn" class="btn btn-success w-100 py-2">
+                    Pay KES {{ booking.balance }} with M-Pesa
+                </button>
+                <div id="mpesa-msg" class="mt-3"></div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Pay by card (Pesapal)</h6>
+                <p class="text-muted small">Visa, Mastercard and mobile money on a secure page.</p>
+                <button class="btn btn-primary w-100 py-2" disabled>Pesapal (coming soon)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+  const btn = document.getElementById('mpesa-btn');
+  const msg = document.getElementById('mpesa-msg');
+  const csrf = '{{ csrf_token }}';
+  const payUrl = "{% url 'bookings:pay_mpesa' booking.pk %}";
+  const dashboardUrl = "{% url 'bookings:dashboard' %}";
+
+  function show(text, kind) {
+    msg.className = 'mt-3 alert alert-' + kind;
+    msg.textContent = text;
+  }
+
+  async function poll(statusUrl, tries) {
+    if (tries > 40) {   // about 2 minutes
+      show('We have not received confirmation yet. If money was deducted, it will show on your dashboard shortly.', 'warning');
+      btn.disabled = false;
+      return;
+    }
+    try {
+      const r = await fetch(statusUrl);
+      const d = await r.json();
+      if (d.status === 'success') {
+        show('Payment received. Receipt: ' + d.receipt, 'success');
+        setTimeout(() => { window.location = dashboardUrl; }, 2500);
+        return;
+      }
+      if (d.status === 'failed' || d.status === 'cancelled') {
+        show(d.message || 'Payment was not completed.', 'danger');
+        btn.disabled = false;
+        return;
+      }
+    } catch (e) { /* network blip: keep polling */ }
+    setTimeout(() => poll(statusUrl, tries + 1), 3000);
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    show('Sending payment request...', 'info');
+    const body = new FormData();
+    body.append('phone', document.getElementById('phone').value);
+    try {
+      const r = await fetch(payUrl, { method: 'POST', body: body, headers: { 'X-CSRFToken': csrf } });
+      const d = await r.json();
+      if (!r.ok) {
+        show(d.error || 'Something went wrong.', 'danger');
+        btn.disabled = false;
+        return;
+      }
+      show(d.message, 'info');
+      poll(d.status_url, 0);
+    } catch (e) {
+      show('Network error. Please try again.', 'danger');
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+{% endblock %}
