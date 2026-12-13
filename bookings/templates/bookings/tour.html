@@ -1,4 +1,4 @@
-﻿{% extends 'bookings/base.html' %}
+{% extends 'bookings/base.html' %}
 {% load static %}
 
 {% block title %}Explore Tour | Safiri Tours{% endblock %}
@@ -33,11 +33,13 @@
                                 <span class="text-dark" style="width: 250px;">National Tour Category</span>
                             </a>
                         </li>
+{% comment "International pill hidden" %}
                         <li class="nav-item">
                             <a class="d-flex py-2 mx-3 border border-primary bg-light rounded-pill" data-bs-toggle="pill" href="#InternationalTab-2">
                                 <span class="text-dark" style="width: 250px;">International tour Category</span>
                             </a>
                         </li>
+{% endcomment %}
                     </ul>
                     <div class="tab-content">
                         <div id="NationalTab-1" class="tab-pane fade show p-0 active">
@@ -130,6 +132,7 @@
                                 </div>
                             </div>
                         </div>
+{% comment "International tours hidden" %}
                         <div id="InternationalTab-2" class="tab-pane fade show p-0">
                             <div class="InternationalTour-carousel owl-carousel">
                                 <div class="international-item">
@@ -202,6 +205,7 @@
                                 </div>
                             </div>
                         </div>
+{% endcomment %}
                     </div>
                 </div>
             </div>

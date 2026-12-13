@@ -16,7 +16,8 @@ from .models import Booking, Package, Payment
 
 
 def home(request):
-    return render(request, 'bookings/index.html')
+    return render(request, 'bookings/index.html',
+                  {'packages': Package.objects.filter(is_active=True)[:6]})
 
 def about(request):
     return render(request, 'bookings/about.html')
