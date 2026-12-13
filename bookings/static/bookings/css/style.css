@@ -1245,3 +1245,30 @@
     background: var(--bs-dark) !important;
 }
 /*** copyright end ***/
+
+.packages .packages-item {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.packages .packages-item .packages-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.packages .packages-item .packages-content > .row {
+    margin-top: auto;
+}
+
+.packages .row > [class*="col-"] {
+    display: flex;
+}
+.packages .row > [class*="col-"] > .packages-item {
+    width: 100%;
+}
+
+.packages .packages-item .packages-img img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
