@@ -1,4 +1,8 @@
+from datetime import timedelta
+
 from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import mixins, status, viewsets
@@ -7,7 +11,9 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Booking, ContactMessage, Package
+from . import mpesa
+from .models import Booking, ContactMessage, Package, Payment
+from .payments import settle_payment, start_mpesa_payment
 from .serializers import (BookingSerializer, ContactSerializer, PackageSerializer,
                           RegisterSerializer, UserSerializer)
 
@@ -28,30 +34,51 @@ class ContactViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
 class BookingViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
                      mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     serializer_class = BookingSerializer
-
-    def get_permissions(self):
-        if self.action == 'create':
-            return [AllowAny()]
-        return [IsAuthenticated()]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        if not self.request.user.is_authenticated:
-            return Booking.objects.none()
         return Booking.objects.filter(user=self.request.user)
 
     def perform_create(self, serializer):
-        user = self.request.user if self.request.user.is_authenticated else None
-        serializer.save(user=user)
+        package = serializer.validated_data.get('package')
+        persons = serializer.validated_data.get('persons', 1)
+        extra = {'user': self.request.user}
+        if package:
+            extra['amount_due'] = package.price * persons
+        serializer.save(**extra)
 
     @action(detail=True, methods=['post'])
     def cancel(self, request, pk=None):
         booking = self.get_object()
-        if booking.status != 'pending':
-            return Response({'detail': 'Only pending bookings can be cancelled.'},
+        if booking.status == 'paid':
+            return Response(
+                {'detail': 'This booking is already paid. Please contact us to cancel or request a refund.'},
+                status=status.HTTP_400_BAD_REQUEST)
+        if booking.status == 'cancelled':
+            return Response({'detail': 'This booking is already cancelled.'},
                             status=status.HTTP_400_BAD_REQUEST)
         booking.status = 'cancelled'
         booking.save(update_fields=['status'])
         return Response(self.get_serializer(booking).data)
+
+    @action(detail=True, methods=['post'], url_path='pay/mpesa')
+    def pay_mpesa(self, request, pk=None):
+        booking = self.get_object()
+        payload, code = start_mpesa_payment(booking, request.data.get('phone'))
+        return Response(payload, status=code)
+
+
+class PaymentStatusView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+        payment = get_object_or_404(Payment, pk=pk, booking__user=request.user)
+        if payment.status == 'pending' and timezone.now() - payment.created_at > timedelta(seconds=5):
+            code, desc = mpesa.stk_query(payment.checkout_request_id)
+            if code is not None:
+                payment = settle_payment(payment.checkout_request_id, code, desc)
+        return Response({'status': payment.status, 'message': payment.result_desc,
+                         'receipt': payment.receipt_number or ''})
 
 
 @method_decorator(ensure_csrf_cookie, name='dispatch')

@@ -70,7 +70,7 @@ export default function Dashboard() {
                       <td><span className={`badge ${cls}`}>{text}</span></td>
                       <td>
                         {b.status === 'awaiting_payment' && b.amount_due && (
-                          <span className="me-2 small">KES {b.amount_due} (payment on the Django site for now)</span>
+                          <Link className="btn btn-sm btn-success me-2" to={`/pay/${b.id}`}>Pay now (KES {b.amount_due})</Link>
                         )}
                         {(b.status === 'pending' || b.status === 'awaiting_payment') && (
                           <button className="btn btn-sm btn-outline-danger" onClick={() => cancel(b.id)}>Cancel</button>
