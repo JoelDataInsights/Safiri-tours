@@ -68,7 +68,14 @@ class ContactMessage(models.Model):
         return f'{self.name} - {self.subject}'
 
 class Package(models.Model):
+    CATEGORY_CHOICES = [
+        ('safari', 'Wild Kenya'),
+        ('beach', 'Coastal Escapes'),
+        ('staycation', 'Local Getaways'),
+    ]
+
     title = models.CharField(max_length=120)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='safari')
     location = models.CharField(max_length=100, help_text='e.g. Maasai Mara, Kenya')
     description = models.TextField()
     price = models.PositiveIntegerField(help_text='Price per person in KES')

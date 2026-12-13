@@ -50,8 +50,8 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
-    list_display = ('title', 'location', 'price', 'days', 'is_active')
-    list_filter = ('is_active',)
+    list_display = ('title','category', 'location', 'price', 'days', 'is_active')
+    list_filter = ('is_active', 'category')
     search_fields = ('title', 'location')
 
 

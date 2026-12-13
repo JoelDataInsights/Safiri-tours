@@ -25,8 +25,17 @@ def services(request):
     return render(request, 'bookings/services.html')
 
 def packages(request):
-    return render(request, 'bookings/packages.html',
-                  {'packages': Package.objects.filter(is_active=True)})
+    category = request.GET.get('category')
+    qs = Package.objects.filter(is_active=True)
+    if category in dict(Package.CATEGORY_CHOICES):
+        qs = qs.filter(category=category)
+    else:
+        category = None
+    return render(request, 'bookings/packages.html', {
+        'packages': qs,
+        'categories': Package.CATEGORY_CHOICES,
+        'active_category': category,
+    })
 
 def blog(request):
     return render(request, 'bookings/blog.html')

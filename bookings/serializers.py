@@ -11,7 +11,7 @@ User = get_user_model()
 class PackageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Package
-        fields = ['id', 'title', 'location', 'description', 'price',
+        fields = ['id', 'title','category', 'location', 'description', 'price',
                   'days', 'max_persons', 'image']
 
 

@@ -25,6 +25,12 @@
                     <h5 class="section-title px-3">Packages</h5>
                     <h1 class="mb-0">Awesome Packages</h1>
                 </div>
+                <div class="text-center mb-5">
+  <a href="{% url 'bookings:packages' %}" class="btn btn-sm {% if not active_category %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill mx-1">Seasonal Trips</a>
+  {% for key, label in categories %}
+    <a href="?category={{ key }}" class="btn btn-sm {% if active_category == key %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill mx-1">{{ label }}</a>
+  {% endfor %}
+</div>
                                <div class="row g-4">
                 {% for p in packages %}
                     <div class="col-lg-4 col-md-6">
