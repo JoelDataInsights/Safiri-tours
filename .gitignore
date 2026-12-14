@@ -9,3 +9,5 @@ node_modules/
 AGENTS.md
 PROJECT_STATUS.md
 CLAUDE.md
+
+.vscode/
