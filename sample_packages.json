@@ -1,0 +1,258 @@
+[
+{
+  "model": "bookings.package",
+  "pk": 1,
+  "fields": {
+    "title": "Diani Beach SGR Holiday Package",
+    "category": "safari",
+    "location": "Diani Beach, Mombasa County, Kenya",
+    "description": "Enjoy a memorable coastal getaway to the beautiful shores of Diani Beach. Travel conveniently by the Madaraka Express SGR train from Nairobi to Mombasa, followed by a transfer to Diani. Relax on pristine white sandy beaches, swim in the crystal-clear waters of the Indian Ocean and enjoy exciting coastal activities. This package offers the perfect combination of scenic train travel, beach relaxation and unforgettable coastal experiences.",
+    "price": 35000,
+    "days": 3,
+    "max_persons": 2,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-09T09:59:03.275Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 2,
+  "fields": {
+    "title": "Mombasa Beach Escape",
+    "category": "beach",
+    "location": "Mombasa, Kenya",
+    "description": "Beach resorts, Fort Jesus, Old Town and coastal experiences.",
+    "price": 22500,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.169Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 3,
+  "fields": {
+    "title": "Diani Beach Escape",
+    "category": "beach",
+    "location": "Diani, Kenya",
+    "description": "White-sand beaches, snorkelling, diving and water sports.",
+    "price": 25000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.176Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 4,
+  "fields": {
+    "title": "Watamu Getaway",
+    "category": "beach",
+    "location": "Watamu, Kenya",
+    "description": "Marine parks, snorkelling, Mida Creek and beach resorts.",
+    "price": 25000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.182Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 5,
+  "fields": {
+    "title": "Malindi Coastal Break",
+    "category": "beach",
+    "location": "Malindi, Kenya",
+    "description": "Marine park, historic attractions, beaches and coastal dining.",
+    "price": 20000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.188Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 6,
+  "fields": {
+    "title": "Lamu Island Experience",
+    "category": "beach",
+    "location": "Lamu, Kenya",
+    "description": "Swahili architecture, dhow cruises, island experiences and quiet beaches.",
+    "price": 45000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.193Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 7,
+  "fields": {
+    "title": "Maasai Mara Safari",
+    "category": "safari",
+    "location": "Maasai Mara, Kenya",
+    "description": "Big Five wildlife, game drives and spectacular savannah landscapes.",
+    "price": 45000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.199Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 8,
+  "fields": {
+    "title": "Amboseli Safari",
+    "category": "safari",
+    "location": "Amboseli National Park, Kenya",
+    "description": "Elephant herds, Mount Kilimanjaro views and wildlife photography.",
+    "price": 38000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.206Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 9,
+  "fields": {
+    "title": "Tsavo East and West Safari",
+    "category": "safari",
+    "location": "Tsavo, Kenya",
+    "description": "Red elephants, vast wilderness, Mzima Springs and game drives.",
+    "price": 35000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.212Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 10,
+  "fields": {
+    "title": "Lake Nakuru Safari",
+    "category": "safari",
+    "location": "Lake Nakuru National Park, Kenya",
+    "description": "Rhinos, flamingos, birdwatching and scenic lake views.",
+    "price": 30000,
+    "days": 2,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.218Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 11,
+  "fields": {
+    "title": "Samburu Safari",
+    "category": "safari",
+    "location": "Samburu National Reserve, Kenya",
+    "description": "Samburu Special Five, unique landscapes and river wildlife.",
+    "price": 48000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.225Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 12,
+  "fields": {
+    "title": "Naivasha Weekend Escape",
+    "category": "staycation",
+    "location": "Naivasha, Kenya",
+    "description": "Lakeside resorts, boat rides, Crescent Island and Hell's Gate excursions.",
+    "price": 22000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.230Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 13,
+  "fields": {
+    "title": "Nanyuki Retreat",
+    "category": "staycation",
+    "location": "Nanyuki, Kenya",
+    "description": "Mountain views, countryside resorts, relaxation and optional Ol Pejeta excursions.",
+    "price": 28000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.238Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 14,
+  "fields": {
+    "title": "Lake Elementaita Retreat",
+    "category": "staycation",
+    "location": "Lake Elementaita, Kenya",
+    "description": "Lakeside accommodation, birdwatching, scenic views and peaceful retreats.",
+    "price": 22000,
+    "days": 3,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.244Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 15,
+  "fields": {
+    "title": "Aberdare Forest Break",
+    "category": "staycation",
+    "location": "Aberdare, Kenya",
+    "description": "Forest lodges, cool weather, nature walks and wildlife viewing.",
+    "price": 28000,
+    "days": 2,
+    "max_persons": 6,
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.249Z"
+  }
+},
+{
+  "model": "bookings.package",
+  "pk": 16,
+  "fields": {
+    "title": "Sagana Adventure Weekend",
+    "category": "staycation",
+    "location": "Sagana, Kenya",
+    "description": "Riverside resorts, rafting, nature and outdoor activities.",
+    "price": 18000,
+    "days": 2,
+    "max_persons": 6,
+    "image": "packages/photos-by-beks-B3fLaAAy6nU-unsplash_wUNNu6f.jpg",
+    "is_active": true,
+    "created_at": "2026-12-13T20:40:32.256Z"
+  }
+}
+]
