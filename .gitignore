@@ -5,3 +5,7 @@ backup/
 __pycache__/
 node_modules/
 .env
+
+AGENTS.md
+PROJECT_STATUS.md
+CLAUDE.md
